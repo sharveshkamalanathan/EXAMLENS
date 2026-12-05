@@ -8,6 +8,8 @@ import { AuthModal } from './components/AuthModal';
 import { FreeTrialModal } from './components/FreeTrialModal';
 import { MobilePortalNotice } from './components/MobilePortalNotice';
 import { MobileEvaluatorDashboard } from './components/mobile/MobileEvaluatorDashboard';
+import { TranscriptVerifyModal } from './components/TranscriptVerifyModal';
+import { parseTranscriptVerifyUrl, TranscriptVerifyPayload } from './utils/transcriptVerification';
 
 // Pages
 import { LandingPage } from './pages/LandingPage';
@@ -42,6 +44,17 @@ const AppContent: React.FC = () => {
   const [workflowModalOpen, setWorkflowModalOpen] = useState<boolean>(false);
   const [contactModalOpen, setContactModalOpen] = useState<boolean>(false);
   const [trialModalOpen, setTrialModalOpen] = useState<boolean>(false);
+  const [verifyPayload, setVerifyPayload] = useState<TranscriptVerifyPayload | null>(() => {
+    if (typeof window === 'undefined') return null;
+    return parseTranscriptVerifyUrl(window.location.search);
+  });
+
+  const handleCloseVerifyModal = () => {
+    setVerifyPayload(null);
+    if (typeof window !== 'undefined' && window.location.search.includes('verify=')) {
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  };
 
   // Viewport & Mobile Evaluator Mode State
   const [viewMode, setViewMode] = useState<'auto' | 'mobile' | 'desktop'>(() => {
@@ -215,7 +228,7 @@ const AppContent: React.FC = () => {
   // Public Landing Page
   if (currentTab === 'landing' || !isAuthenticated) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+      <div className="min-h-screen bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 transition-colors">
         <Navbar 
           onOpenAuth={handleOpenAuth} 
           onNavigateTab={handleNavigate} 
@@ -245,6 +258,7 @@ const AppContent: React.FC = () => {
             handleOpenAuth('login');
           }}
         />
+        <TranscriptVerifyModal payload={verifyPayload} onClose={handleCloseVerifyModal} />
       </div>
     );
   }
@@ -393,6 +407,7 @@ const AppContent: React.FC = () => {
           handleOpenAuth('login');
         }}
       />
+      <TranscriptVerifyModal payload={verifyPayload} onClose={handleCloseVerifyModal} />
     </div>
   );
 };
