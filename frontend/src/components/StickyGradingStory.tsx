@@ -221,7 +221,7 @@ export const StickyGradingStory: React.FC<StickyGradingStoryProps> = ({ onLaunch
   return (
     <section
       id="how-it-works"
-      className="py-24 sm:py-32 relative border-t border-slate-200/80 dark:border-white/[0.07] bg-slate-50/70 dark:bg-[#09090b] transition-colors"
+      className="py-24 sm:py-32 relative border-t border-slate-200/80 dark:border-indigo-200/[0.08] bg-slate-50/70 dark:bg-gradient-to-b dark:from-[#0f172a] dark:via-[#111936] dark:to-[#0f172a] transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Intro */}
@@ -257,8 +257,8 @@ export const StickyGradingStory: React.FC<StickyGradingStoryProps> = ({ onLaunch
                   onClick={() => setActiveStage(idx)}
                   className={`cursor-pointer rounded-2xl p-6 sm:p-7 border transition-all duration-300 ${
                     isActive
-                      ? 'bg-white dark:bg-[#111116] border-indigo-400 dark:border-indigo-500/60 shadow-xl shadow-indigo-500/10 scale-[1.01]'
-                      : 'bg-white/60 dark:bg-[#111116]/40 border-slate-200/80 dark:border-white/[0.06] opacity-70 hover:opacity-100'
+                      ? 'bg-white dark:bg-[#16203a] border-indigo-400 dark:border-indigo-400/70 shadow-xl shadow-indigo-500/15 scale-[1.01]'
+                      : 'bg-white/60 dark:bg-[#121a30]/60 border-slate-200/80 dark:border-indigo-200/[0.08] opacity-75 hover:opacity-100'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-4">
@@ -307,9 +307,9 @@ export const StickyGradingStory: React.FC<StickyGradingStoryProps> = ({ onLaunch
 
           {/* RIGHT COLUMN: Sticky 3D Exam Script + Live Grading Console */}
           <div className="lg:col-span-7 lg:sticky lg:top-24 studio-perspective">
-            <div className="studio-tilt-card rounded-3xl border border-slate-200 dark:border-white/[0.1] bg-white dark:bg-[#111116] shadow-2xl shadow-black/25 overflow-hidden">
+            <div className="studio-tilt-card rounded-3xl border border-slate-200 dark:border-indigo-300/[0.14] bg-white dark:bg-[#141d35] shadow-2xl shadow-indigo-950/40 overflow-hidden">
               {/* Top Console Window Chrome */}
-              <div className="px-5 py-3.5 bg-slate-900 dark:bg-[#0c0c10] border-b border-slate-800 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+              <div className="px-5 py-3.5 bg-slate-900 dark:bg-[#0c1326] border-b border-slate-800 dark:border-indigo-200/[0.1] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center space-x-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
                   <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
@@ -351,7 +351,7 @@ export const StickyGradingStory: React.FC<StickyGradingStoryProps> = ({ onLaunch
               {/* Split Body: Ruled Handwritten Paper + Dynamic Stage Output */}
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-white/[0.07]">
                 {/* Left: Ruled Exam Script with OCR Boxes + Marks */}
-                <div className="p-5 sm:p-6 bg-amber-50/30 dark:bg-[#0d0d12] relative overflow-hidden">
+                <div className="p-5 sm:p-6 bg-amber-50/30 dark:bg-[#10182e] relative overflow-hidden">
                   {/* Stage 0: Active Laser Scanner */}
                   {activeStage === 0 && (
                     <div className="absolute left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_16px_#22d3ee] pointer-events-none z-20 animate-scan" />
@@ -374,7 +374,7 @@ export const StickyGradingStory: React.FC<StickyGradingStoryProps> = ({ onLaunch
                   </div>
 
                   {/* Ruled Handwritten Sheet */}
-                  <div className="relative rounded-2xl p-4 bg-white dark:bg-[#14141b] border border-slate-200 dark:border-white/[0.08] space-y-3 shadow-inner">
+                  <div className="relative rounded-2xl p-4 bg-white dark:bg-[#18223d] border border-slate-200 dark:border-indigo-200/[0.1] space-y-3 shadow-inner">
                     <div className="absolute left-6 top-0 bottom-0 w-px bg-rose-400/30 pointer-events-none" />
 
                     {sample.lines.map((line, lIdx) => (
@@ -422,7 +422,7 @@ export const StickyGradingStory: React.FC<StickyGradingStoryProps> = ({ onLaunch
                 </div>
 
                 {/* Right: Dynamic Console Output (morphs per stage) */}
-                <div className="p-5 sm:p-6 bg-white dark:bg-[#111116] flex flex-col justify-between space-y-5">
+                <div className="p-5 sm:p-6 bg-white dark:bg-[#141d35] flex flex-col justify-between space-y-5">
                   <div>
                     <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/[0.08]">
                       <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-600 dark:text-zinc-400">

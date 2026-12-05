@@ -258,12 +258,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   };
 
   return (
-    <div className="bg-slate-50 dark:bg-[#09090b] text-slate-900 dark:text-zinc-100 selection:bg-indigo-500 selection:text-white relative overflow-hidden transition-colors duration-200">
-      {/* HERO SECTION — Midnight AI Studio Aesthetic */}
-      <section className="relative pt-20 pb-24 sm:pt-28 sm:pb-32 overflow-hidden studio-grid-bg">
-        {/* Radial Obsidian Aurora */}
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[820px] h-[420px] bg-gradient-to-b from-indigo-500/20 via-violet-500/10 to-transparent blur-3xl pointer-events-none" />
-        <div className="absolute top-32 right-12 w-72 h-72 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 selection:bg-indigo-500 selection:text-white relative overflow-hidden transition-colors duration-200">
+      {/* HERO SECTION — Twilight Sapphire-Indigo Gradient */}
+      <section className="relative pt-20 pb-24 sm:pt-28 sm:pb-32 overflow-hidden studio-grid-bg dark:bg-gradient-to-b dark:from-[#0f172a] dark:via-[#111a36] dark:to-[#0b1120]">
+        {/* Radial Twilight Aurora */}
+        <div className="absolute -top-36 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-gradient-to-b from-indigo-500/25 via-violet-500/15 to-transparent blur-3xl pointer-events-none" />
+        <div className="absolute top-28 right-8 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-8 left-8 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Studio Status Pill */}
@@ -340,7 +341,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* FEATURES SECTION — Spotlight Grid */}
       <section
         id="features"
-        className="py-24 bg-white dark:bg-[#09090b] border-t border-slate-200/80 dark:border-white/[0.07] relative transition-colors"
+        className="py-24 bg-white dark:bg-[#0b1120] border-t border-slate-200/80 dark:border-indigo-200/[0.08] relative transition-colors"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
@@ -407,7 +408,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* 5-STEP WORKFLOW EXPLORER */}
       <section
         id="workflow"
-        className="py-24 bg-slate-50 dark:bg-[#0c0c10] border-t border-slate-200/80 dark:border-white/[0.07] transition-colors"
+        className="py-24 bg-slate-50 dark:bg-gradient-to-b dark:from-[#0f172a] dark:to-[#0d152a] border-t border-slate-200/80 dark:border-indigo-200/[0.08] transition-colors"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
@@ -431,8 +432,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={() => setActiveWorkflowStep(sIdx)}
                   className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                     isActive
-                      ? 'bg-white dark:bg-[#14141b] border-indigo-500 shadow-lg shadow-indigo-500/10'
-                      : 'bg-white/70 dark:bg-white/[0.02] hover:bg-white dark:hover:bg-white/[0.05] border-slate-200/80 dark:border-white/[0.07]'
+                      ? 'bg-white dark:bg-[#17213c] border-indigo-500 shadow-lg shadow-indigo-500/15'
+                      : 'bg-white/70 dark:bg-[#121a30]/70 hover:bg-white dark:hover:bg-[#17213c]/70 border-slate-200/80 dark:border-indigo-200/[0.08]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
@@ -503,7 +504,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              <div className="bg-slate-900 dark:bg-[#09090b] text-white rounded-2xl p-6 border border-slate-800 dark:border-white/[0.08]">
+              <div className="bg-slate-900 dark:bg-[#0c1326] text-white rounded-2xl p-6 border border-slate-800 dark:border-indigo-200/[0.1]">
                 <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4 text-xs">
                   <div className="flex items-center space-x-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
@@ -541,7 +542,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* AI EVALUATION & RESPONSIBLE GOVERNANCE */}
       <section
         id="ai-evaluation"
-        className="py-24 bg-white dark:bg-[#09090b] border-t border-slate-200/80 dark:border-white/[0.07] transition-colors"
+        className="py-24 bg-white dark:bg-[#0b1120] border-t border-slate-200/80 dark:border-indigo-200/[0.08] transition-colors"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -629,7 +630,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* 30-DAY FREE TRIAL BANNER */}
       <section
         id="free-trial"
-        className="py-20 bg-slate-50 dark:bg-[#0c0c10] border-t border-slate-200/80 dark:border-white/[0.07] transition-colors"
+        className="py-20 bg-slate-50 dark:bg-gradient-to-b dark:from-[#0f172a] dark:to-[#111b38] border-t border-slate-200/80 dark:border-indigo-200/[0.08] transition-colors"
       >
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <SpotlightCard className="p-8 sm:p-12 text-center relative overflow-hidden">
@@ -667,7 +668,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* CONTACT SECTION */}
       <section
         id="contact"
-        className="py-24 bg-white dark:bg-[#09090b] border-t border-slate-200/80 dark:border-white/[0.07] transition-colors"
+        className="py-24 bg-white dark:bg-[#0b1120] border-t border-slate-200/80 dark:border-indigo-200/[0.08] transition-colors"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -843,7 +844,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-slate-950 dark:bg-[#050507] text-zinc-400 py-14 border-t border-white/[0.08] text-xs">
+      <footer className="bg-slate-950 dark:bg-[#080d1a] text-slate-400 py-14 border-t border-indigo-200/[0.08] text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/[0.07]">
             <div className="space-y-3 md:col-span-2">
@@ -942,9 +943,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* FEATURE EXPLORER MODAL */}
       {featuresModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#111116] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-slate-200 dark:border-white/[0.1]">
-            <div className="p-6 bg-slate-900 dark:bg-[#09090b] text-white flex items-center justify-between border-b border-white/[0.08]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#131c31] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-slate-200 dark:border-indigo-200/[0.12]">
+            <div className="p-6 bg-slate-900 dark:bg-[#0b1120] text-white flex items-center justify-between border-b border-indigo-200/[0.08]">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center">
                   <Compass className="w-5 h-5" />
@@ -1004,7 +1005,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
 
-            <div className="p-4 bg-slate-100 dark:bg-[#09090b] border-t border-slate-200 dark:border-white/[0.08] flex items-center justify-end space-x-2 text-xs">
+            <div className="p-4 bg-slate-100 dark:bg-[#0b1120] border-t border-slate-200 dark:border-indigo-200/[0.08] flex items-center justify-end space-x-2 text-xs">
               <button
                 type="button"
                 onClick={() => {
@@ -1029,9 +1030,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* WORKFLOW MODAL */}
       {workflowModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#111116] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-slate-200 dark:border-white/[0.1]">
-            <div className="p-6 bg-slate-900 dark:bg-[#09090b] text-white flex items-center justify-between border-b border-white/[0.08]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#131c31] rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl flex flex-col border border-slate-200 dark:border-indigo-200/[0.12]">
+            <div className="p-6 bg-slate-900 dark:bg-[#0b1120] text-white flex items-center justify-between border-b border-indigo-200/[0.08]">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center">
                   <Layers className="w-5 h-5" />
@@ -1075,7 +1076,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               ))}
             </div>
 
-            <div className="p-4 bg-slate-100 dark:bg-[#09090b] border-t border-slate-200 dark:border-white/[0.08] flex justify-end">
+            <div className="p-4 bg-slate-100 dark:bg-[#0b1120] border-t border-slate-200 dark:border-indigo-200/[0.08] flex justify-end">
               <button
                 type="button"
                 onClick={() => setWorkflowModalOpen(false)}
@@ -1090,9 +1091,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* DIRECT CONTACT MODAL */}
       {contactModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="bg-white dark:bg-[#111116] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col border border-slate-200 dark:border-white/[0.1]">
-            <div className="p-6 bg-slate-900 dark:bg-[#09090b] text-white flex items-center justify-between border-b border-white/[0.08]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+          <div className="bg-white dark:bg-[#131c31] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl flex flex-col border border-slate-200 dark:border-indigo-200/[0.12]">
+            <div className="p-6 bg-slate-900 dark:bg-[#0b1120] text-white flex items-center justify-between border-b border-indigo-200/[0.08]">
               <div className="flex items-center space-x-3">
                 <div className="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center">
                   <Mail className="w-5 h-5" />
@@ -1134,7 +1135,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </div>
             </div>
 
-            <div className="p-4 bg-slate-100 dark:bg-[#09090b] border-t border-slate-200 dark:border-white/[0.08] flex justify-end">
+            <div className="p-4 bg-slate-100 dark:bg-[#0b1120] border-t border-slate-200 dark:border-indigo-200/[0.08] flex justify-end">
               <button
                 type="button"
                 onClick={() => setContactModalOpen(false)}

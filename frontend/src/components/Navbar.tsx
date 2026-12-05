@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/85 dark:bg-[#09090b]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/[0.08] transition-colors">
+    <nav className="sticky top-0 z-50 bg-white/85 dark:bg-[#0b1120]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-indigo-200/[0.1] transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <div 

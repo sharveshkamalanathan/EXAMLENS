@@ -28,7 +28,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   return (
     <div
       onMouseMove={handleMouseMove}
-      className={`spotlight-card rounded-2xl border border-slate-200/90 dark:border-white/[0.08] bg-white/90 dark:bg-[#111116]/90 backdrop-blur-md transition-all duration-300 hover:border-indigo-300 dark:hover:border-white/[0.18] ${className}`}
+      className={`spotlight-card rounded-2xl border border-slate-200/90 dark:border-indigo-300/[0.12] bg-white/90 dark:bg-[#131c31]/80 backdrop-blur-md transition-all duration-300 hover:border-indigo-300 dark:hover:border-indigo-400/35 shadow-sm dark:shadow-lg dark:shadow-indigo-950/30 ${className}`}
       {...props}
     >
       <div className="relative z-10 h-full">{children}</div>
