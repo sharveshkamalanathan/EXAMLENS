@@ -2,8 +2,8 @@
 
 > **AI-Assisted Handwritten Examination Answer Sheet Evaluation Platform for Colleges and Educational Institutions**
 
-[![Live Production](https://img.shields.io/badge/Live_Website-examlens--m4ji.onrender.com-success?style=for-the-badge&logo=render&logoColor=white)](https://examlens-m4ji.onrender.com/)
-[![Watch 60s Demo](https://img.shields.io/badge/Watch_Commercial-60s_Video_Demo-4F46E5?style=for-the-badge&logo=youtube&logoColor=white)](https://examlens-m4ji.onrender.com/)
+[![Live on Netlify](https://img.shields.io/badge/Live_Website-examlenses--ai.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://examlenses-ai.netlify.app/)
+[![Watch 60s Demo](https://img.shields.io/badge/Watch_Commercial-60s_Video_Demo-4F46E5?style=for-the-badge&logo=youtube&logoColor=white)](https://examlenses-ai.netlify.app/)
 
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?style=flat&logo=fastapi)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/Frontend-React_18_%2B_TypeScript-61DAFB.svg?style=flat&logo=react)](https://react.dev)
@@ -13,7 +13,8 @@
 ---
 
 ### 🌐 Official Live Platform
-- **Production URL:** [https://examlens-m4ji.onrender.com/](https://examlens-m4ji.onrender.com/)
+- **Production URL (Netlify):** [https://examlenses-ai.netlify.app/](https://examlenses-ai.netlify.app/)
+- **Backend API Mirror (Render):** [https://examlens-m4ji.onrender.com/](https://examlens-m4ji.onrender.com/)
 - **Target Audience:** Universities, Colleges, Academic Faculty & Autonomous Institutions
 - **Tagline:** *"See beyond the answer. AI Evaluates. Teacher Verifies. Student Learns."*
 
