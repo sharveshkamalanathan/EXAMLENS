@@ -28,6 +28,7 @@ import { useAuth } from '../context/AuthContext';
 import { PromoVideoModal } from '../components/PromoVideoModal';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { StickyGradingStory } from '../components/StickyGradingStory';
+import { AdSlot } from '../components/AdSlot';
 import { api } from '../services/api';
 import { soundEffects } from '../utils/audioEffects';
 
@@ -337,6 +338,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* OPTION 4: STICKY SCROLL-SYNCED LIVE GRADING STORY */}
       <StickyGradingStory onLaunchDemo={() => loginAsDemo('teacher')} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdSlot placement="landing-mid" />
+      </div>
 
       {/* FEATURES SECTION — Spotlight Grid */}
       <section
@@ -844,6 +849,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </section>
 
       {/* FOOTER */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <AdSlot placement="landing-footer" />
+      </div>
       <footer className="bg-slate-950 dark:bg-[#080d1a] text-slate-400 py-14 border-t border-indigo-200/[0.08] text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-white/[0.07]">
