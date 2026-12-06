@@ -543,18 +543,15 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
                     )}
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-xs text-slate-500 font-medium">
-                      <span>{res.rank ? `Rank #${res.rank} of ${res.total_students}` : 'Class Rank Available'}</span>
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 text-[10px] font-mono font-semibold">
-                        <ShieldCheck className="w-3 h-3" /> QR Verified
-                      </span>
-                    </div>
+                  <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <span className="text-xs text-slate-500 font-medium">
+                      {res.rank ? `Rank #${res.rank} of ${res.total_students}` : 'Class Rank Available'}
+                    </span>
                     <button
                       onClick={() => onSelectExam(res.exam_id)}
-                      className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm cursor-pointer"
+                      className="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm"
                     >
-                      Verified Transcript & Scans <ArrowRight className="w-3.5 h-3.5" />
+                      View Breakdown & Scans <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>

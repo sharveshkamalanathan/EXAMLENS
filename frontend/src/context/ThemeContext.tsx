@@ -18,10 +18,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (saved === 'dark' || saved === 'light') {
         return saved;
       }
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        return 'dark';
+      }
     } catch {
       // ignore
     }
-    return 'dark';
+    return 'light';
   });
 
   const isDark = theme === 'dark';

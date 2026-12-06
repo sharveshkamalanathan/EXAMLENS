@@ -52,7 +52,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/85 dark:bg-[#0b1120]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-indigo-200/[0.1] transition-colors">
+    <nav className="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <div 
@@ -62,16 +62,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           }}
           className="flex items-center space-x-3 cursor-pointer group select-none"
         >
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-            <FileText className="w-4 h-4 text-white" />
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-indigo-600 to-violet-500 flex items-center justify-center shadow-md shadow-brand-500/25 group-hover:scale-105 group-hover:shadow-brand-500/40 transition-all">
+            <FileText className="w-5 h-5 text-white" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+              <span className="text-xl font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                 ExamLens
               </span>
-              <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-indigo-50 dark:bg-white/[0.06] text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-white/[0.1] rounded-md">
-                AI Studio
+              <span className="px-1.5 py-0.5 text-[10px] font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800 rounded-md">
+                AI + Human
               </span>
             </div>
             {user?.institution ? (
@@ -87,13 +87,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Desktop Center Links */}
-        <div className="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600 dark:text-zinc-400">
+        <div className="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600 dark:text-slate-300">
           <button 
             type="button"
             onClick={() => handleNavClick('how-it-works')} 
-            className="hover:text-slate-950 dark:hover:text-white transition-colors py-1 cursor-pointer"
+            className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-1 cursor-pointer"
           >
-            Live Story
+            How It Works
           </button>
           <button 
             type="button"
@@ -101,16 +101,17 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleNavClick('features');
               if (onOpenFeaturesModal) onOpenFeaturesModal();
             }} 
-            className="hover:text-slate-950 dark:hover:text-white transition-colors py-1 cursor-pointer"
+            className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-1 cursor-pointer flex items-center space-x-1"
           >
-            Features
+            <span>Features</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-500 animate-ping"></span>
           </button>
           <button 
             type="button"
             onClick={() => handleNavClick('ai-evaluation')} 
-            className="hover:text-slate-950 dark:hover:text-white transition-colors py-1 cursor-pointer"
+            className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-1 cursor-pointer"
           >
-            AI Rubrics
+            AI Evaluation
           </button>
           <button 
             type="button"
@@ -118,19 +119,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleNavClick('workflow');
               if (onOpenWorkflowModal) onOpenWorkflowModal();
             }} 
-            className="hover:text-slate-950 dark:hover:text-white transition-colors py-1 cursor-pointer flex items-center space-x-1.5"
+            className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-1 cursor-pointer flex items-center space-x-1"
           >
             <span>Workflow</span>
-            <span className="text-[10px] font-mono bg-slate-100 dark:bg-white/[0.06] text-indigo-700 dark:text-indigo-300 px-1.5 py-0.5 rounded border border-slate-200 dark:border-white/[0.1]">
+            <span className="text-[10px] bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 px-1.5 py-0.2 rounded font-semibold border border-indigo-200/50 dark:border-indigo-800/50">
               5-step
             </span>
           </button>
           <button 
             type="button"
             onClick={() => handleNavClick('contact', onOpenContactModal)} 
-            className="hover:text-slate-950 dark:hover:text-white transition-colors py-1 cursor-pointer"
+            className="hover:text-brand-600 dark:hover:text-brand-400 transition-colors py-1 cursor-pointer flex items-center space-x-1 text-slate-700 dark:text-slate-200"
           >
-            Contact
+            <Mail className="w-3.5 h-3.5 text-brand-500" />
+            <span>Contact Us</span>
           </button>
         </div>
 
