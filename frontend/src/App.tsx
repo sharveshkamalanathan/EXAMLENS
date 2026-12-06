@@ -74,10 +74,12 @@ const AppContent: React.FC = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // Sync tab with authentication role
+  // Sync tab with authentication role & ensure auth/trial modals never linger on top of the portal
   useEffect(() => {
     if (!isLoading) {
       if (isAuthenticated) {
+        setAuthModalOpen(false);
+        setTrialModalOpen(false);
         if (currentTab === 'landing') {
           setCurrentTab(role === 'student' ? 'student-dashboard' : (role === 'admin' ? 'admin-dashboard' : 'dashboard'));
         }
@@ -253,9 +255,11 @@ const AppContent: React.FC = () => {
         <FreeTrialModal
           isOpen={trialModalOpen}
           onClose={() => setTrialModalOpen(false)}
-          onActivated={() => {
+          onActivated={(alreadyAuthenticated?: boolean) => {
             setTrialModalOpen(false);
-            handleOpenAuth('login');
+            if (!alreadyAuthenticated) {
+              handleOpenAuth('login');
+            }
           }}
         />
         <TranscriptVerifyModal payload={verifyPayload} onClose={handleCloseVerifyModal} />
@@ -402,9 +406,11 @@ const AppContent: React.FC = () => {
       <FreeTrialModal
         isOpen={trialModalOpen}
         onClose={() => setTrialModalOpen(false)}
-        onActivated={() => {
+        onActivated={(alreadyAuthenticated?: boolean) => {
           setTrialModalOpen(false);
-          handleOpenAuth('login');
+          if (!alreadyAuthenticated) {
+            handleOpenAuth('login');
+          }
         }}
       />
       <TranscriptVerifyModal payload={verifyPayload} onClose={handleCloseVerifyModal} />

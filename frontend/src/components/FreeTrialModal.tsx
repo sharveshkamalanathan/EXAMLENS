@@ -23,7 +23,7 @@ import { soundEffects } from '../utils/audioEffects';
 interface FreeTrialModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onActivated?: () => void;
+  onActivated?: (alreadyAuthenticated?: boolean) => void;
 }
 
 export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({ 
@@ -125,20 +125,6 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
 
       if (res.success) {
         setTrialDetails(res);
-
-        // Auto-provision and authenticate user into workspace
-        if (res.access_token) {
-          loginWithToken(res.access_token, {
-            id: res.email,
-            email: res.email,
-            full_name: res.full_name || fullName || 'Educator',
-            role: 'teacher',
-            institution: res.institution || institution || 'Institutional Campus',
-            department: 'Faculty Examination Division',
-            created_at: new Date().toISOString()
-          } as any);
-        }
-
         setStep('success');
         soundEffects.playSuccessPing();
       } else {
@@ -176,13 +162,31 @@ export const FreeTrialModal: React.FC<FreeTrialModalProps> = ({
   };
 
   const handleLaunchWorkspace = () => {
+    const hasToken = Boolean(trialDetails?.access_token);
+    if (trialDetails?.access_token) {
+      loginWithToken(trialDetails.access_token, {
+        id: trialDetails.email,
+        email: trialDetails.email,
+        full_name: trialDetails.full_name || fullName || 'Educator',
+        role: 'teacher',
+        institution: trialDetails.institution || institution || 'Institutional Campus',
+        department: 'Faculty Examination Division',
+        created_at: new Date().toISOString()
+      } as any);
+    }
+    setStep('form');
+    setError(null);
     onClose();
     if (onActivated) {
-      onActivated();
+      onActivated(hasToken);
     }
   };
 
   const handleResetAndClose = () => {
+    if (step === 'success' && trialDetails?.access_token) {
+      handleLaunchWorkspace();
+      return;
+    }
     setStep('form');
     setError(null);
     onClose();
