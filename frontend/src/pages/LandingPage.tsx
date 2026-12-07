@@ -29,6 +29,7 @@ import { PromoVideoModal } from '../components/PromoVideoModal';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { StickyGradingStory } from '../components/StickyGradingStory';
 import { AdSlot } from '../components/AdSlot';
+import { AuroraGridCanvas } from '../components/AuroraGridCanvas';
 import { api } from '../services/api';
 import { soundEffects } from '../utils/audioEffects';
 
@@ -260,12 +261,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
   return (
     <div className="bg-slate-50 dark:bg-[#0b1120] text-slate-900 dark:text-slate-100 selection:bg-indigo-500 selection:text-white relative overflow-hidden transition-colors duration-200">
-      {/* HERO SECTION — Twilight Sapphire-Indigo Gradient */}
-      <section className="relative pt-20 pb-24 sm:pt-28 sm:pb-32 overflow-hidden studio-grid-bg dark:bg-gradient-to-b dark:from-[#0f172a] dark:via-[#111a36] dark:to-[#0b1120]">
-        {/* Radial Twilight Aurora */}
-        <div className="absolute -top-36 left-1/2 -translate-x-1/2 w-[900px] h-[460px] bg-gradient-to-b from-indigo-500/25 via-violet-500/15 to-transparent blur-3xl pointer-events-none" />
-        <div className="absolute top-28 right-8 w-80 h-80 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-8 left-8 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      {/* HERO SECTION — Dynamic Cursor-Reactive Aurora & Spatial Grid Canvas */}
+      <section className="relative pt-20 pb-24 sm:pt-28 sm:pb-32 overflow-hidden bg-gradient-to-b from-slate-50 via-indigo-50/40 to-slate-50 dark:from-[#0d1428] dark:via-[#111a36] dark:to-[#0b1120]">
+        <AuroraGridCanvas />
+        {/* Soft Bottom Vignette Blend */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-50 dark:from-[#0b1120] to-transparent z-[1]" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           {/* Studio Status Pill */}

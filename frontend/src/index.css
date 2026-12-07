@@ -293,6 +293,14 @@
   overflow: hidden;
   --mouse-x: 50%;
   --mouse-y: 50%;
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+}
+
+.spotlight-tilt {
+  transform: perspective(1000px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  will-change: transform;
 }
 
 .spotlight-card::before {
@@ -302,7 +310,8 @@
   border-radius: inherit;
   background: radial-gradient(
     420px circle at var(--mouse-x) var(--mouse-y),
-    rgba(99, 102, 241, 0.14),
+    rgba(99, 102, 241, 0.16),
+    rgba(56, 189, 248, 0.06) 35%,
     transparent 65%
   );
   opacity: 0;
@@ -313,14 +322,36 @@
 
 .dark .spotlight-card::before {
   background: radial-gradient(
-    480px circle at var(--mouse-x) var(--mouse-y),
-    rgba(129, 140, 248, 0.16),
-    rgba(34, 211, 238, 0.05) 35%,
+    520px circle at var(--mouse-x) var(--mouse-y),
+    rgba(129, 140, 248, 0.20),
+    rgba(34, 211, 238, 0.09) 35%,
     transparent 70%
   );
 }
 
-.spotlight-card:hover::before {
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mouse-x) var(--mouse-y),
+    rgba(56, 189, 248, 0.55),
+    rgba(129, 140, 248, 0.35) 40%,
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.spotlight-card:hover::before,
+.spotlight-card:hover::after {
   opacity: 1;
 }
 
