@@ -271,10 +271,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           {/* Studio Status Pill */}
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.1] text-slate-700 dark:text-zinc-300 text-xs font-mono mb-8 shadow-sm backdrop-blur-md">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>v2.4 · RapidOCR Engine · Teacher Final Authority</span>
+            <span>v2.4 · ExamLenses AI · RapidOCR &amp; Teacher Final Authority</span>
           </div>
 
           <h1 className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold text-slate-950 dark:text-white tracking-tight leading-[1.06] mb-6">
+            <span className="block text-sm sm:text-base font-mono font-bold uppercase tracking-[0.22em] text-indigo-600 dark:text-cyan-400 mb-3">
+              ExamLenses AI
+            </span>
             See beyond{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-400 to-cyan-400">
               the answer.
@@ -282,7 +285,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </h1>
 
           <p className="text-base sm:text-xl text-slate-600 dark:text-zinc-400 max-w-2xl mx-auto leading-relaxed mb-10">
-            AI-assisted physical exam evaluation that reads student handwriting, grades concepts against your custom rubrics with cited evidence, and keeps faculty in complete control of final marks.
+            <strong className="text-slate-900 dark:text-white font-semibold">ExamLenses AI</strong> is an AI-assisted physical exam evaluation platform that reads student handwriting, grades concepts against your custom rubrics with cited evidence, and keeps faculty in complete control of final marks.
           </p>
 
           {/* Focused Primary + Video CTAs */}

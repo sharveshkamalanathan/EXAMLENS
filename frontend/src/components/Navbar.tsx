@@ -68,7 +68,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                ExamLens
+                ExamLenses
               </span>
               <span className="px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-indigo-50 dark:bg-white/[0.06] text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-white/[0.1] rounded-md">
                 AI Studio
