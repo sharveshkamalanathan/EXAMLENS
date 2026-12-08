@@ -8,9 +8,12 @@ import {
   AlertTriangle,
   FileImage,
   Cpu,
-  RotateCcw
+  RotateCcw,
+  Camera
 } from 'lucide-react';
 import { SpotlightCard } from './SpotlightCard';
+import { MobileDocumentScannerModal } from './MobileDocumentScannerModal';
+import { detectDocumentBounds, loadImageSource, processDocumentScan } from '../utils/documentScanner';
 
 interface OcrSandboxResult {
   text: string;
@@ -89,49 +92,7 @@ function renderSamplePaperDataUrl(lines: string[]): string {
   return canvas.toDataURL('image/png');
 }
 
-async function preprocessUploadedImage(file: File): Promise<string> {
-  const dataUrl = await new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ''));
-    reader.onerror = () => reject(new Error('Could not read uploaded file'));
-    reader.readAsDataURL(file);
-  });
-
-  return new Promise<string>((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const maxDim = 1280;
-      const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-      const w = Math.max(1, Math.round(img.width * scale));
-      const h = Math.max(1, Math.round(img.height * scale));
-      const canvas = document.createElement('canvas');
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        resolve(dataUrl);
-        return;
-      }
-
-      ctx.drawImage(img, 0, 0, w, h);
-      const imgData = ctx.getImageData(0, 0, w, h);
-      const px = imgData.data;
-
-      // Grayscale + contrast boost to improve ink separation for OCR
-      for (let i = 0; i < px.length; i += 4) {
-        const gray = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
-        const boosted = Math.max(0, Math.min(255, (gray - 128) * 1.45 + 132));
-        px[i] = boosted;
-        px[i + 1] = boosted;
-        px[i + 2] = boosted;
-      }
-      ctx.putImageData(imgData, 0, 0);
-      resolve(canvas.toDataURL('image/png'));
-    };
-    img.onerror = () => resolve(dataUrl);
-    img.src = dataUrl;
-  });
-}
+// Shared preprocessing moved to ../utils/documentScanner
 
 function analyzeExtractedText(text: string, confidence: number, customKeywords?: string[]): OcrSandboxResult {
   const clean = text.trim();
@@ -186,6 +147,7 @@ export const LiveOcrSandbox: React.FC = () => {
   const [statusLabel, setStatusLabel] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<OcrSandboxResult | null>(null);
+  const [scannerOpen, setScannerOpen] = useState<boolean>(false);
 
   const runBrowserOcr = async (imageDataUrl: string, customKeywords?: string[]) => {
     setPreviewUrl(imageDataUrl);
@@ -226,8 +188,15 @@ export const LiveOcrSandbox: React.FC = () => {
       setError('Please upload an image file (JPG, PNG, or WEBP).');
       return;
     }
-    const preprocessed = await preprocessUploadedImage(file);
-    await runBrowserOcr(preprocessed);
+    const { img } = await loadImageSource(file);
+    const bounds = detectDocumentBounds(img);
+    const scan = await processDocumentScan(img, {
+      bounds,
+      filterMode: 'document',
+      maxDim: 1400,
+      fileName: file.name
+    });
+    await runBrowserOcr(scan.dataUrl);
   };
 
   return (
@@ -300,7 +269,17 @@ export const LiveOcrSandbox: React.FC = () => {
                 )}
               </div>
 
-              {/* Instant Sample Buttons */}
+              {/* Camera Auto-Crop + Instant Sample Buttons */}
+              <button
+                type="button"
+                disabled={running}
+                onClick={() => setScannerOpen(true)}
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-indigo-500/20 transition-all cursor-pointer disabled:opacity-50"
+              >
+                <Camera className="w-4 h-4" />
+                <span>Snap Photo &amp; Auto-Crop Paper (Mobile Camera)</span>
+              </button>
+
               <div className="space-y-2">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                   Or test immediately with a sample sheet:
@@ -420,6 +399,15 @@ export const LiveOcrSandbox: React.FC = () => {
           </div>
         </SpotlightCard>
       </div>
+
+      <MobileDocumentScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+        confirmLabel="Run OCR on Enhanced Scan"
+        onUseScan={(_file, dataUrl) => {
+          runBrowserOcr(dataUrl);
+        }}
+      />
     </section>
   );
 };

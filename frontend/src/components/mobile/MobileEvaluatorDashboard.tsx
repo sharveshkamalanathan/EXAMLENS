@@ -24,13 +24,15 @@ import {
   Monitor, 
   Volume2, 
   VolumeX,
-  BookOpen
+  BookOpen,
+  Camera
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { soundEffects } from '../../utils/audioEffects';
 import { AIParticlesCanvas } from './AIParticlesCanvas';
 import { MobileEvaluatorCharts } from './MobileEvaluatorCharts';
+import { MobileDocumentScannerModal } from '../MobileDocumentScannerModal';
 
 interface MobileEvaluatorDashboardProps {
   onSwitchToDesktop?: () => void;
@@ -54,6 +56,8 @@ export const MobileEvaluatorDashboard: React.FC<MobileEvaluatorDashboardProps> =
   const [isScanning, setIsScanning] = useState<boolean>(false);
   const [scanProgress, setScanProgress] = useState<number>(76);
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);
+  const [scannerOpen, setScannerOpen] = useState<boolean>(false);
+  const [capturedPreview, setCapturedPreview] = useState<{ name: string; url: string } | null>(null);
 
   // Time-aware greeting
   const getGreeting = () => {
@@ -230,15 +234,52 @@ export const MobileEvaluatorDashboard: React.FC<MobileEvaluatorDashboardProps> =
                   </div>
                 </div>
 
-                <button
-                  onClick={handleTriggerScan}
-                  disabled={isScanning}
-                  className="px-2.5 py-1 text-[10px] font-bold bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-lg shadow-sm shadow-brand-500/25 flex items-center space-x-1 touch-press cursor-pointer disabled:opacity-50"
-                >
-                  <Play className={`w-3 h-3 ${isScanning ? 'animate-spin' : ''}`} />
-                  <span>{isScanning ? 'Scanning...' : 'Test OCR'}</span>
-                </button>
+                <div className="flex items-center space-x-1.5">
+                  <button
+                    onClick={() => setScannerOpen(true)}
+                    className="px-2.5 py-1 text-[10px] font-bold bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 rounded-lg flex items-center space-x-1 touch-press cursor-pointer"
+                  >
+                    <Camera className="w-3 h-3" />
+                    <span>Snap</span>
+                  </button>
+                  <button
+                    onClick={handleTriggerScan}
+                    disabled={isScanning}
+                    className="px-2.5 py-1 text-[10px] font-bold bg-gradient-to-r from-brand-600 to-indigo-600 text-white rounded-lg shadow-sm shadow-brand-500/25 flex items-center space-x-1 touch-press cursor-pointer disabled:opacity-50"
+                  >
+                    <Play className={`w-3 h-3 ${isScanning ? 'animate-spin' : ''}`} />
+                    <span>{isScanning ? 'Scanning...' : 'Test OCR'}</span>
+                  </button>
+                </div>
               </div>
+
+              {capturedPreview && (
+                <div className="mb-3 p-2.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-700/40 flex items-center justify-between gap-2.5">
+                  <div className="flex items-center space-x-2.5 min-w-0">
+                    <img
+                      src={capturedPreview.url}
+                      alt="Captured exam sheet"
+                      className="w-11 h-11 rounded-lg object-cover border border-emerald-300 dark:border-emerald-700 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold text-emerald-900 dark:text-emerald-200 truncate">
+                        {capturedPreview.name}
+                      </p>
+                      <p className="text-[10px] text-emerald-700 dark:text-emerald-400">
+                        Auto-cropped &amp; ink-boosted ready
+                      </p>
+                    </div>
+                  </div>
+                  {onNavigateTab && (
+                    <button
+                      onClick={() => onNavigateTab('upload')}
+                      className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold shrink-0 cursor-pointer"
+                    >
+                      Open Uploader
+                    </button>
+                  )}
+                </div>
+              )}
 
               {/* Simulated Answer Sheet Snippet with Laser Scan Line */}
               <div className="relative rounded-2xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-inner">
@@ -585,6 +626,16 @@ export const MobileEvaluatorDashboard: React.FC<MobileEvaluatorDashboardProps> =
           </button>
         </div>
       </nav>
+
+      <MobileDocumentScannerModal
+        isOpen={scannerOpen}
+        onClose={() => setScannerOpen(false)}
+        confirmLabel="Save Cleaned Sheet Preview"
+        onUseScan={(file, previewUrl) => {
+          setCapturedPreview({ name: file.name, url: previewUrl });
+          if (soundEnabled) soundEffects.playSuccessPing();
+        }}
+      />
     </div>
   );
 };
