@@ -9,7 +9,6 @@ import { FreeTrialModal } from './components/FreeTrialModal';
 import { MobilePortalNotice } from './components/MobilePortalNotice';
 import { MobileEvaluatorDashboard } from './components/mobile/MobileEvaluatorDashboard';
 import { TranscriptVerifyModal } from './components/TranscriptVerifyModal';
-import { AdSlot } from './components/AdSlot';
 import { parseTranscriptVerifyUrl, TranscriptVerifyPayload } from './utils/transcriptVerification';
 
 // Pages
@@ -385,11 +384,6 @@ const AppContent: React.FC = () => {
               onBack={() => setCurrentTab('student-dashboard')}
             />
           )}
-
-          {/* 3rd-Party Display Ad Slot across Portal Views */}
-          <div className="mt-8">
-            <AdSlot placement="portal-footer" />
-          </div>
         </main>
       </div>
 
