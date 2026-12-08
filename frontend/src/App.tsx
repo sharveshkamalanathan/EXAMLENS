@@ -71,6 +71,8 @@ const AppContent: React.FC = () => {
       setIsMobileScreen(window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
     };
     window.addEventListener('resize', handleResize);
+    // Silently warm up Render backend on mount so demo/login responds quickly
+    fetch('/api/system/status').catch(() => {});
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 

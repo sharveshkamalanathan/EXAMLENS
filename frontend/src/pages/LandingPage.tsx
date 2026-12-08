@@ -29,6 +29,8 @@ import { PromoVideoModal } from '../components/PromoVideoModal';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { StickyGradingStory } from '../components/StickyGradingStory';
 import { AuroraGridCanvas } from '../components/AuroraGridCanvas';
+import { LiveOcrSandbox } from '../components/LiveOcrSandbox';
+import { TrustPricingSection } from '../components/TrustPricingSection';
 import { api } from '../services/api';
 import { soundEffects } from '../utils/audioEffects';
 
@@ -340,6 +342,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* OPTION 4: STICKY SCROLL-SYNCED LIVE GRADING STORY */}
       <StickyGradingStory onLaunchDemo={() => loginAsDemo('teacher')} />
+
+      {/* REAL BROWSER OCR SANDBOX (NO LOGIN REQUIRED) */}
+      <LiveOcrSandbox />
 
       {/* FEATURES SECTION — Spotlight Grid */}
       <section
@@ -667,6 +672,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </SpotlightCard>
         </div>
       </section>
+
+      {/* TRANSPARENT PRICING & SECURITY BRIEF */}
+      <TrustPricingSection
+        onOpenTrial={onOpenTrial}
+        onOpenContact={() => setContactModalOpen(true)}
+      />
 
       {/* CONTACT SECTION */}
       <section

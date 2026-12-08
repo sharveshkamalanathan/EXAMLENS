@@ -51,9 +51,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
   if (loading) {
     return (
       <div className="p-8 space-y-6 animate-pulse">
-        <div className="h-8 bg-slate-200 rounded w-1/4"></div>
+        <div className="h-8 bg-slate-200 dark:bg-white/[0.08] rounded w-1/4"></div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-slate-200 rounded-xl"></div>)}
+          {[1, 2, 3, 4].map(i => <div key={i} className="h-28 bg-slate-200 dark:bg-white/[0.06] rounded-xl"></div>)}
         </div>
       </div>
     );
@@ -111,14 +111,14 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
         {statCards.map((c, i) => {
           const Icon = c.icon;
           return (
-            <div key={i} className="p-4 bg-white rounded-xl border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div key={i} className="p-4 bg-white dark:bg-[#131c31] rounded-xl border border-slate-200 dark:border-indigo-200/[0.12] shadow-sm flex flex-col justify-between transition-colors">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-semibold text-slate-500 leading-tight">{c.label}</span>
-                <div className={`p-1.5 rounded-lg ${c.bg} ${c.color}`}>
+                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-tight">{c.label}</span>
+                <div className={`p-1.5 rounded-lg ${c.bg} dark:bg-white/[0.06] ${c.color}`}>
                   <Icon className="w-3.5 h-3.5" />
                 </div>
               </div>
-              <div className="text-2xl font-extrabold text-slate-900">{c.value}</div>
+              <div className="text-2xl font-extrabold text-slate-900 dark:text-white">{c.value}</div>
             </div>
           );
         })}
@@ -127,15 +127,15 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
       {/* Main Grid: Active Examinations & Review Alerts */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Active Exams List (2 Columns) */}
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
-          <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <div className="lg:col-span-2 bg-white dark:bg-[#131c31] rounded-2xl border border-slate-200 dark:border-indigo-200/[0.12] shadow-sm p-6 space-y-6">
+          <div className="flex items-center justify-between border-b border-slate-100 dark:border-indigo-200/[0.08] pb-4">
             <div>
-              <h3 className="text-base font-bold text-slate-900">Current Examinations</h3>
-              <p className="text-xs text-slate-500">Track digitization and grading status across your subjects</p>
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">Current Examinations</h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Track digitization and grading status across your subjects</p>
             </div>
             <button
               onClick={() => onNavigateTab('exams')}
-              className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center space-x-1"
+              className="text-xs font-semibold text-brand-600 dark:text-indigo-400 hover:text-brand-700 flex items-center space-x-1 cursor-pointer"
             >
               <span>View all</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -156,30 +156,30 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
                 return (
                   <div 
                     key={exam.id}
-                    className="p-4 rounded-xl border border-slate-200 hover:border-brand-300 hover:shadow-sm transition-all bg-slate-50/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+                    className="p-4 rounded-xl border border-slate-200 dark:border-indigo-200/[0.1] hover:border-brand-300 dark:hover:border-indigo-400/40 hover:shadow-sm transition-all bg-slate-50/50 dark:bg-[#0e1528]/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
                   >
                     <div className="space-y-1">
                       <div className="flex items-center space-x-2">
-                        <span className="font-bold text-slate-900 text-sm">{exam.title}</span>
+                        <span className="font-bold text-slate-900 dark:text-white text-sm">{exam.title}</span>
                         <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase ${
                           exam.is_published 
-                            ? 'bg-emerald-100 text-emerald-800' 
-                            : 'bg-amber-100 text-amber-800'
+                            ? 'bg-emerald-100 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' 
+                            : 'bg-amber-100 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300'
                         }`}>
                           {exam.is_published ? 'Published' : 'Under Review'}
                         </span>
                       </div>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {exam.subject} • {exam.class_name} • Max Marks: {exam.total_marks}
                       </p>
                       
                       {/* Progress bar */}
                       <div className="w-48 sm:w-64 pt-1">
-                        <div className="flex justify-between text-[10px] text-slate-500 mb-1">
+                        <div className="flex justify-between text-[10px] text-slate-500 dark:text-slate-400 mb-1">
                           <span>Evaluation Progress</span>
-                          <span className="font-semibold text-slate-700">{evaluated}/{total} scripts ({progressPct}%)</span>
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">{evaluated}/{total} scripts ({progressPct}%)</span>
                         </div>
-                        <div className="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div className="w-full h-1.5 bg-slate-200 dark:bg-white/[0.08] rounded-full overflow-hidden">
                           <div 
                             className="h-full bg-brand-600 rounded-full transition-all"
                             style={{ width: `${progressPct}%` }}
@@ -191,13 +191,13 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
                     <div className="flex items-center space-x-2 self-end sm:self-center">
                       <button
                         onClick={() => onNavigateTab('review-workspace', { examId: exam.id })}
-                        className="px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:border-brand-500 hover:text-brand-600 rounded-lg text-xs font-semibold shadow-sm transition-all"
+                        className="px-3 py-1.5 bg-white dark:bg-white/[0.06] border border-slate-200 dark:border-indigo-200/[0.12] text-slate-700 dark:text-slate-200 hover:border-brand-500 hover:text-brand-600 dark:hover:text-indigo-300 rounded-lg text-xs font-semibold shadow-sm transition-all cursor-pointer"
                       >
                         Grading
                       </button>
                       <button
                         onClick={() => onNavigateTab('analytics', { examId: exam.id })}
-                        className="px-3 py-1.5 bg-brand-50 text-brand-700 hover:bg-brand-100 rounded-lg text-xs font-semibold transition-all"
+                        className="px-3 py-1.5 bg-brand-50 dark:bg-indigo-500/15 text-brand-700 dark:text-indigo-300 hover:bg-brand-100 dark:hover:bg-indigo-500/25 rounded-lg text-xs font-semibold transition-all cursor-pointer"
                       >
                         Analytics
                       </button>
@@ -212,17 +212,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
         {/* Right Column: Status Breakdown & Actions */}
         <div className="space-y-6">
           {/* Quick Actions Card */}
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-3">
-            <h3 className="text-sm font-bold text-slate-900 border-b border-slate-100 pb-2">
+          <div className="bg-white dark:bg-[#131c31] rounded-2xl border border-slate-200 dark:border-indigo-200/[0.12] shadow-sm p-6 space-y-3">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white border-b border-slate-100 dark:border-indigo-200/[0.08] pb-2">
               Examination Tasks
             </h3>
             
             <button
               onClick={() => onNavigateTab('upload')}
-              className="w-full p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 group"
+              className="w-full p-2.5 text-left rounded-xl border border-slate-200 dark:border-indigo-200/[0.1] hover:border-brand-500 hover:bg-brand-50/50 dark:hover:bg-indigo-500/10 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
-                <UploadCloud className="w-4 h-4 text-brand-600" />
+                <UploadCloud className="w-4 h-4 text-brand-600 dark:text-indigo-400" />
                 <span>Upload Physical Answer Sheets</span>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-brand-600" />
@@ -230,10 +230,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
 
             <button
               onClick={() => onNavigateTab('ocr-verification')}
-              className="w-full p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 group"
+              className="w-full p-2.5 text-left rounded-xl border border-slate-200 dark:border-indigo-200/[0.1] hover:border-brand-500 hover:bg-brand-50/50 dark:hover:bg-indigo-500/10 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
-                <ScanText className="w-4 h-4 text-amber-600" />
+                <ScanText className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 <span>Verify OCR Handwriting</span>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-brand-600" />
@@ -241,10 +241,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
 
             <button
               onClick={() => onNavigateTab('evaluation-queue')}
-              className="w-full p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 group"
+              className="w-full p-2.5 text-left rounded-xl border border-slate-200 dark:border-indigo-200/[0.1] hover:border-brand-500 hover:bg-brand-50/50 dark:hover:bg-indigo-500/10 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
-                <Cpu className="w-4 h-4 text-violet-600" />
+                <Cpu className="w-4 h-4 text-violet-600 dark:text-violet-400" />
                 <span>AI Batch Evaluation</span>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-brand-600" />
@@ -252,10 +252,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
 
             <button
               onClick={() => onNavigateTab('publishing')}
-              className="w-full p-2.5 text-left rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 group"
+              className="w-full p-2.5 text-left rounded-xl border border-slate-200 dark:border-indigo-200/[0.1] hover:border-brand-500 hover:bg-brand-50/50 dark:hover:bg-indigo-500/10 transition-all flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 group cursor-pointer"
             >
               <div className="flex items-center space-x-2.5">
-                <Share2 className="w-4 h-4 text-blue-600" />
+                <Share2 className="w-4 h-4 text-blue-600 dark:text-cyan-400" />
                 <span>Publish Results to Students</span>
               </div>
               <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-brand-600" />
@@ -263,17 +263,17 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ onNavigateTa
           </div>
 
           {/* Pending Alerts Box */}
-          <div className="bg-rose-50/70 border border-rose-200 rounded-2xl p-5 space-y-3">
-            <div className="flex items-center space-x-2 text-rose-800 text-xs font-bold uppercase tracking-wider">
-              <AlertTriangle className="w-4 h-4 text-rose-600" />
+          <div className="bg-rose-50/70 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 rounded-2xl p-5 space-y-3">
+            <div className="flex items-center space-x-2 text-rose-800 dark:text-rose-300 text-xs font-bold uppercase tracking-wider">
+              <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
               <span>Requires Teacher Action</span>
             </div>
-            <p className="text-xs text-rose-900 leading-relaxed">
+            <p className="text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
               <strong>STU-1027 (Ananya Verma)</strong> has a borderline AI evaluation on Question 2 flagged for teacher review.
             </p>
             <button
               onClick={() => onNavigateTab('review-workspace')}
-              className="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-all text-center block"
+              className="w-full py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-xs font-semibold shadow-sm transition-all text-center block cursor-pointer"
             >
               Open Review Queue
             </button>
