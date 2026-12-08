@@ -19,6 +19,12 @@
   status = 200
   force = true
 
+# Fallback CDN redirect for promo video when omitted from slim MCP upload bundles
+[[redirects]]
+  from = "/examlens_promo_60s.mp4"
+  to = "https://cdn.jsdelivr.net/gh/sharveshkamalanathan/EXAMLENS@28d223d/frontend/public/examlens_promo_60s.mp4"
+  status = 302
+
 # SPA fallback for client-side navigation (must come last)
 [[redirects]]
   from = "/*"
