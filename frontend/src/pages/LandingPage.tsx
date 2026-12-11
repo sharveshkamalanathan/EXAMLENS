@@ -231,7 +231,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     message: ''
   });
 
-  const contactEmail = 'sharveshofficialmicro@gmail.com';
+  const contactEmail = 'examlenses@gmail.com';
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactEmail);
