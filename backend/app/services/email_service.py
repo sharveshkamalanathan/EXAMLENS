@@ -310,7 +310,7 @@ def send_otp_email(recipient_email: str, recipient_name: str, otp_code: str) -> 
     </div>
     <div class="footer">
       Dispatched securely from {SENDER_EMAIL}<br>
-      © ExamLens Academic Platform • Questions? Contact sharveshofficialmicro@gmail.com
+      © ExamLens Academic Platform • Questions? Contact examlenses@gmail.com
     </div>
   </div>
 </body>

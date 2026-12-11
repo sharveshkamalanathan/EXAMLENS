@@ -165,7 +165,7 @@ export const AdminDashboardPage: React.FC<AdminDashboardPageProps> = ({ onNaviga
                 Admin Command Center
               </h2>
               <p className="text-xs text-slate-300">
-                Official Administrator: <span className="text-indigo-200 font-mono font-semibold">sharveshofficialmicro@gmail.com</span>
+                Official Administrator: <span className="text-indigo-200 font-mono font-semibold">examlenses@gmail.com</span>
               </p>
             </div>
           </div>

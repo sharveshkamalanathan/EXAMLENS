@@ -81,7 +81,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
     message: ''
   });
 
-  const contactEmail = "sharveshofficialmicro@gmail.com";
+  const contactEmail = "examlenses@gmail.com";
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(contactEmail);
@@ -438,7 +438,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </span>
               <span className="flex items-center space-x-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                <span>Real-time Email OTP (sharveshofficialmicro@gmail.com)</span>
+                <span>Real-time Email OTP (examlenses@gmail.com)</span>
               </span>
               <span className="flex items-center space-x-1">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
@@ -970,7 +970,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   Real-time Email Onboarding
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Enter your email, create your password, and enter your institution. Receive a real-time 6-digit OTP from <strong className="text-brand-600 dark:text-brand-400">sharveshofficialmicro@gmail.com</strong> to instantly unlock your workspace with your institution name under the ExamLens logo.
+                  Enter your email, create your password, and enter your institution. Receive a real-time 6-digit OTP from <strong className="text-brand-600 dark:text-brand-400">examlenses@gmail.com</strong> to instantly unlock your workspace with your institution name under the ExamLens logo.
                 </p>
               </div>
 
