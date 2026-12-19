@@ -1,10 +1,10 @@
-# ExamLenses AI (ExamLens AI) — See beyond the answer.
+# ExamLens AI — See beyond the answer.
 
-> **ExamLenses AI — AI-Assisted Handwritten Examination Answer Sheet Evaluation Platform for Colleges and Educational Institutions**
+> **ExamLens AI — AI-Assisted Handwritten Examination Answer Sheet Evaluation Platform for Colleges and Educational Institutions**
 
-[![Official Web App (Netlify)](https://img.shields.io/badge/ExamLenses_AI-examlenses--ai.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://examlenses-ai.netlify.app/)
+[![Official Web App (Netlify)](https://img.shields.io/badge/ExamLens_AI-examlens--ai.netlify.app-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://examlens-ai.netlify.app/)
 [![Live API & Portal (Render)](https://img.shields.io/badge/Live_Portal-examlens--m4ji.onrender.com-success?style=for-the-badge&logo=render&logoColor=white)](https://examlens-m4ji.onrender.com/)
-[![Watch 60s Demo](https://img.shields.io/badge/Watch_Commercial-60s_Video_Demo-4F46E5?style=for-the-badge&logo=youtube&logoColor=white)](https://examlenses-ai.netlify.app/)
+[![Watch 60s Demo](https://img.shields.io/badge/Watch_Commercial-60s_Video_Demo-4F46E5?style=for-the-badge&logo=youtube&logoColor=white)](https://examlens-ai.netlify.app/)
 
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg?style=flat&logo=fastapi)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/Frontend-React_18_%2B_TypeScript-61DAFB.svg?style=flat&logo=react)](https://react.dev)
@@ -14,7 +14,7 @@
 ---
 
 ### 🌐 Official Live Platform
-- **ExamLenses AI Web Studio (Netlify):** [https://examlenses-ai.netlify.app/](https://examlenses-ai.netlify.app/)
+- **ExamLens AI Web Studio (Netlify):** [https://examlens-ai.netlify.app/](https://examlens-ai.netlify.app/)
 - **ExamLens Classic Portal & API (Render):** [https://examlens-m4ji.onrender.com/](https://examlens-m4ji.onrender.com/)
 - **Developer:** Sharveshwaran (`examlenses@gmail.com`)
 - **Target Audience:** Universities, Colleges, Academic Faculty & Autonomous Institutions
