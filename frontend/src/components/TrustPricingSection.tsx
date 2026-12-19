@@ -15,9 +15,9 @@ interface TrustPricingSectionProps {
   onOpenContact?: () => void;
 }
 
-const SECURITY_WHITEPAPER_CONTENT = `# ExamLenses AI — Institutional Data Privacy, Security & NAAC/NBA Audit Brief
+const SECURITY_WHITEPAPER_CONTENT = `# ExamLens AI — Institutional Data Privacy, Security & NAAC/NBA Audit Brief
 
-Platform URL: https://examlenses-ai.netlify.app/
+Platform URL: https://examlens-ai.netlify.app/
 Repository: https://github.com/sharveshkamalanathan/EXAMLENS
 
 ## 1. Human-in-the-Loop Governance
@@ -92,7 +92,7 @@ export const TrustPricingSection: React.FC<TrustPricingSectionProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'ExamLenses_Security_NAAC_Brief.md';
+    a.download = 'ExamLens_Security_NAAC_Brief.md';
     a.click();
     URL.revokeObjectURL(url);
   };

@@ -58,7 +58,7 @@ export function computeIntegritySignature(params: {
 
 export function buildTranscriptVerifyUrl(data: Omit<TranscriptVerifyPayload, 'signature' | 'isValid'>): string {
   const sig = computeIntegritySignature(data);
-  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://examlenses-ai.netlify.app';
+  const origin = typeof window !== 'undefined' ? window.location.origin : 'https://examlens-ai.netlify.app';
   const qs = new URLSearchParams({
     verify: data.auditId,
     st: data.studentName,
